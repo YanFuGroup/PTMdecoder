@@ -13,8 +13,8 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 - [Installation](#installation)
 - [Getting started](#getting-started)
   - [Quick start](#quick-start)
-- [Runnable Mascot Preprocess Example](docs/PREPROCESS_EXAMPLE.md)
-- [Developer Notes](#developer-notes)
+  - [Example results](#example-results)
+- [Documentation and data preparation](#documentation-and-data-preparation)
 
 # Features
 
@@ -54,20 +54,12 @@ The pre-release Windows GUI includes a histone H4 dataset with spectra, database
 3. Keep the default settings. Under **Run and results**, select **Save and run** and save the suggested `Bundled demo.ptmdecoder.json` file.
 4. When the status reads **Completed**, expand **Reports from this run (4)** and open `merged_site_matrix_result.txt` under `Site`.
 
-The matrix contains 13 data rows and one sample column beside `Site_ID`. The row ending in `13; K_ac` gives the summed peak area for histone H4 acetylated at Lys13, approximately **207,039,590.42** using FASTA numbering.
+## Example results
 
-For your own data, start with *Choosing your workflow* in the *PTMdecoder GUI User Guide*. See [PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess#output-files) for Mascot and MaxQuant conversion examples.
+The merged matrix contains 13 data rows and one sample column beside `Site_ID`. The row ending in `13; K_ac` reports a summed peak area of **207,039,590.42** (rounded) for peptidoforms acetylated at Lys13 of histone H4, using FASTA numbering.
 
-# Developer Notes
+# Documentation and data preparation
 
-Developer-facing architecture notes are kept under [docs](docs/README.md):
+For your own data, see *Configuring an analysis* in the *PTMdecoder GUI User Guide*. It describes which analysis stages to enable for the files you have and the results you need.
 
-- [Architecture Overview](docs/ARCHITECTURE.md) explains the current workflow
-  stages and class layers.
-- [Class Guide](docs/CLASS_GUIDE.md) maps common maintenance tasks to the
-  classes that own them.
-- [Maintainer Guide](docs/MAINTAINER_GUIDE.md) records conventions for adding
-  classes and keeping the documentation current.
-- [Runnable Mascot Preprocess Example](docs/PREPROCESS_EXAMPLE.md) provides a
-  fictional, tested call chain for the generic preprocess building blocks
-  while keeping dataset-specific paths and rules in the analysis repository.
+[PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess) provides study-specific examples for converting Mascot DAT files and MaxQuant `msms.txt` into the peptide spectrum list and FDR-filtered identification table used by PTMdecoder.
