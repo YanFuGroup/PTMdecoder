@@ -11,9 +11,10 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 # Table of Contents
 - [Features](#features)
 - [Installation](#installation)
-- [Getting Started](#getting-started)
-- [Runnable Mascot Preprocess Example](docs/PREPROCESS_EXAMPLE.md)
-- [Developer Notes](#developer-notes)
+- [Getting started](#getting-started)
+  - [Quick start](#quick-start)
+  - [Analyze your own data](#analyze-your-own-data)
+- [Documentation and data preparation](#documentation-and-data-preparation)
 
 # Features
 
@@ -41,63 +42,63 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 
 # Getting started
 
-This section guides you through the core workflow of ​PTMdecoder​ for deconvoluting multiplexed mass spectra, and accurately discriminating and quantifying IMPs. For advanced functionalities (e.g., batch processing or pairwise comparison), please refer to [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
+The pre-release Windows GUI includes a histone H4 dataset from a single LC-MS/MS run. Several forms of the peptide `GKGGKGLGKGGAKR` carry acetylation at Lys13 (FASTA numbering) but differ at other sites. In this example, you will quantify these peptidoforms and see how their peak areas contribute to the acetylation signal at Lys13.
 
-## Step 1: Prepare Input Files
+## Quick start
 
-Required files:
+### Step 1. Prepare the input files
 
-(Example data for all the following three types of files is provided along with the standalone executable. After installation, you can access these files in the ***demo*** folder located in the application’s installation directory)
+Open PTMdecoder and select **Load demo** to fill in the input paths and settings for **Bundled demo**. Review the first three inputs under **MS/MS analysis** and the FASTA database under **Shared settings**.
 
-- **Mass Spectra Files**: Raw spectra in mgf/ms1/ms2 formats (pre-converted via [pParse](https://pfind.net/software/pParse/index.html)). See User Manual for the pParse version and usage. Please rename the ms1 and ms2 files so that they share the same suffix as the corresponding mgf file (e.g., `_HCDFT`).
-- **​Search Results File**: currently supports only a custom "peptide spectra list" (.txt) format. See User Manual for the details about the format.
-- ​**Protein Sequence Database**: FASTA file containing protein sequences.
+| GUI field | Demo input | Purpose |
+| --- | --- | --- |
+| **Spectrum directory** | `demo/spectra` | MGF spectra for MS/MS analysis and matching MS1 and MS2 files for quantification. |
+| **Peptide spectrum list** | `pepSpecFile.txt` | Spectra to analyze, grouped by peptide sequence. |
+| **FDR-filtered identification results** | `filtered_result_mascot.txt` | Peptide–spectrum matches (PSMs) that passed the false discovery rate filter. |
+| **FASTA database** | `human_histone_H4_E_coli_comb_rev.fasta` | Protein sequences used in the database search. |
 
-## Step 2: Set Parameters
+When **Inputs checked** appears, expand **Input details**. The **26 filtered PSMs** cover all **22 listed spectra** plus four additional spectra.
 
-1. Launch `PTMdecoder.exe` and select the `Single Run Deconvolution` workflow. Enable "MS/MS and Peptidoform Level Analysis" analysis and disable "Site Level Analysis".
-2. Set the basic parameters like "Modifications".
-3. Specify the file paths:
-   - **Protein Database:** demo/database/human_histone_H4_E_coli_comb_rev.fasta
-   - **Spectra Directory:** demo/spectra/
-   - **Peptide Spectra List File Path:** demo/pepSpecFile.txt
-   - **Output Directory:** demo/results/
+![Bundled demo showing the spectrum directory, identification files and counts for one run](images/PTMdecoder-screenshot.png)
 
-## Step 3: Execute Analysis
+### Step 2. Configure the analysis
 
-Click the ​**Save Parameter & Run**​ button to generate a reusable `.param` parameter file in the `Output Directory` and start IMP discrimination and quantification.
+Keep all three stages enabled to follow the signal from individual spectra to the modified site.
 
-**Runtime:**
+1. **MS/MS analysis** identifies the IMPs in each spectrum and estimates their relative abundances. In **Shared settings**, check that **Variable Modifications** includes `Acetyl[K]` for lysine acetylation. The demo uses a precursor tolerance of 10 ppm and a fragment tolerance of 0.02 Da.
+2. Under **Peptidoform quantification**, keep **Direct quantification** selected for this single run. PTMdecoder integrates the peak area of each IMP’s extracted ion chromatogram.
+3. Under **Site results**, keep **Site × sample matrix** selected to sum IMP peak areas by modification and site. In **Modifications of interest**, find `Acetyl` and its abbreviation `ac`. Leave **Exclude N-terminal methionine from site numbering** unchecked to count the initial methionine as residue 1.
 
-- **Demo Dataset:** ~20 seconds
-- It takes a few minutes to complete the analysis for larger datasets on a typical desktop computer.
+![Site matrix settings for histone H4 with Acetyl abbreviated as ac and the initial methionine included in site numbering](images/PTMdecoder-site-results.png)
 
-**Example screenshot:**   
-![GUI Interface](images/PTMdecoder-screenshot.png)
+### Step 3. Run the analysis
 
+1. Under **Output directory**, use **Choose folder…** to select an empty folder.
+2. Under **Run and results**, select **Save and run**. Save the suggested `Bundled demo.ptmdecoder.json` file to start the analysis.
+3. When the status reads **Completed**, expand **Reports from this run (4)**. You can also select **Open reports folder** to browse the files under `Results`.
 
-## Reuse Parameter File
+To reuse the settings, select **Open analysis** and choose the saved JSON file. It stores the input paths, so keep the original files available.
 
-1. Launch `PTMdecoder.exe` and select the `Single Run Deconvolution` workflow. Enable "MS/MS and Peptidoform Level Analysis" and disable "Site Level Analysis".
-2. Click the ​​"Load parameter from previous task parameter file"​​ button under the ​MS/MS and Peptidoform Level Analysis​ section to browse and load a pre-saved parameter file (.param), which will automatically fill all relevant configurations. (`demo/task.param` in demo dataset)
-3. Check the Results:
+### Step 4. Examine the results
 
-   - The results are saved in the `Output Directory` (e.g. "demo/results/" folder).
-   - The expected results are in the `expected_results` folder with the same directory structure for comparison.
----
+Open these tab-delimited reports in the order of the analysis stages.
+
+1. Under `MSMS`, open `report_msms.txt`. Find the first spectrum (marked `S`). The next three rows show the IMPs resolved from that spectrum and their relative abundances.
+2. Under `Peptidoform`, open `report_peptide_all.txt` and search for `GLGK{Acetyl}`. The last K in `GLGK` is H4 Lys13. The seven matching IMPs each have an integrated peak area in the `Peak_area` column.
+3. Under `Site`, open `merged_site_matrix_result.txt`. The matrix contains 13 data rows and one sample column beside `Site_ID`. Find the row ending in `13; K_ac`. Its value, **207,039,590.42** (rounded), is the sum of the seven peak areas.
+
+This summed signal does not measure the fraction of H4 molecules acetylated at Lys13.
+
+## Analyze your own data
+
+Select **New analysis**, enter an **Analysis name** and choose a new output directory. To repeat the same analysis with your samples, keep all three stages enabled.
+
+- Under **MS/MS analysis**, set **Spectrum directory** to the folder containing matching MGF, MS1 and MS2 files. Supply the spectrum list and filtered identification table from the same search. Check that both use the exact MGF filenames.
+- Under **Shared settings**, select the FASTA database used for the search. Set **Accession Parse Rule** to match the protein identifiers in your identification table. Use the mass tolerances and all fixed and variable modifications from your search.
+- Under **Site results**, select **Add from shared settings** and retain the modifications you want to report. Assign each an abbreviation and check the site numbering convention.
+
+# Documentation and data preparation
 
 For more information about PTMdecoder and more test data, please see [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
 
-# Developer Notes
-
-Developer-facing architecture notes are kept under [docs](docs/README.md):
-
-- [Architecture Overview](docs/ARCHITECTURE.md) explains the current workflow
-  stages and class layers.
-- [Class Guide](docs/CLASS_GUIDE.md) maps common maintenance tasks to the
-  classes that own them.
-- [Maintainer Guide](docs/MAINTAINER_GUIDE.md) records conventions for adding
-  classes and keeping the documentation current.
-- [Runnable Mascot Preprocess Example](docs/PREPROCESS_EXAMPLE.md) provides a
-  fictional, tested call chain for the generic preprocess building blocks
-  while keeping dataset-specific paths and rules in the analysis repository.
+[PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess) provides study-specific examples for converting Mascot DAT files and MaxQuant `msms.txt` into the peptide spectrum list and FDR-filtered identification table used by PTMdecoder.
