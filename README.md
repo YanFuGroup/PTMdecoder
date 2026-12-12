@@ -99,6 +99,6 @@ Select **New analysis**, enter an **Analysis name** and choose a new output dire
 
 # Documentation and data preparation
 
-See *Configuring an analysis* in the *PTMdecoder GUI User Guide* to select stages based on your available files and the results you need.
+For more information about PTMdecoder and more test data, please see [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
 
 [PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess) provides study-specific examples for converting Mascot DAT files and MaxQuant `msms.txt` into the peptide spectrum list and FDR-filtered identification table used by PTMdecoder.
