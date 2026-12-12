@@ -41,52 +41,35 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 
 # Getting started
 
-This section guides you through the core workflow of ​PTMdecoder​ for deconvoluting multiplexed mass spectra, and accurately discriminating and quantifying IMPs. For advanced functionalities (e.g., batch processing or pairwise comparison), please refer to [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
+These steps apply to the pre-release Windows GUI with **Load demo** on the toolbar. The bundled histone H4 sample includes the spectra, identification files, protein database and analysis settings.
 
-## Step 1: Prepare Input Files
+## Run the demo
 
-Required files:
+1. Open PTMdecoder and select **Load demo**. The analysis name changes to **Bundled demo**.
+2. Under **Output directory**, select **Choose folder…** and pick an empty folder. Wait for **Inputs checked** under **MS/MS analysis**. Expand **Input details** to see the sample.
+3. Keep **Direct quantification** and **Site × sample matrix** selected. Under **Run and results**, select **Save and run** and save the suggested `Bundled demo.ptmdecoder.json` file. Use **Open analysis** to reopen it later.
 
-(Example data for all the following three types of files is provided along with the standalone executable. After installation, you can access these files in the ***demo*** folder located in the application’s installation directory)
+![Bundled demo showing the selected output folder and the three input paths for one sample](images/PTMdecoder-screenshot.png)
 
-- **Mass Spectra Files**: Raw spectra in mgf/ms1/ms2 formats (pre-converted via [pParse](https://pfind.net/software/pParse/index.html)). See User Manual for the pParse version and usage. Please rename the ms1 and ms2 files so that they share the same suffix as the corresponding mgf file (e.g., `_HCDFT`).
-- **​Search Results File**: currently supports only a custom "peptide spectra list" (.txt) format. See User Manual for the details about the format.
-- ​**Protein Sequence Database**: FASTA file containing protein sequences.
+## Inspect the results
 
-## Step 2: Set Parameters
+When the status reads **Completed**, expand **Reports from this run (4)**. Open `Site/merged_site_matrix_result.txt` as a tab-delimited table. The demo produces 13 data rows and one sample column beside `Site_ID`. For example, the row ending in `13; K_ac` gives the abundance of peptidoforms carrying acetylated lysine at position 13 of histone H4.
 
-1. Launch `PTMdecoder.exe` and select the `Single Run Deconvolution` workflow. Enable "MS/MS and Peptidoform Level Analysis" analysis and disable "Site Level Analysis".
-2. Set the basic parameters like "Modifications".
-3. Specify the file paths:
-   - **Protein Database:** demo/database/human_histone_H4_E_coli_comb_rev.fasta
-   - **Spectra Directory:** demo/spectra/
-   - **Peptide Spectra List File Path:** demo/pepSpecFile.txt
-   - **Output Directory:** demo/results/
+Select **Open reports folder** to browse `Results`. The spectrum and peptidoform reports are under `MSMS` and `Peptidoform`. The two matrices under `Site` have the same values in this single-group example.
 
-## Step 3: Execute Analysis
+## Analyze your own data
 
-Click the ​**Save Parameter & Run**​ button to generate a reusable `.param` parameter file in the `Output Directory` and start IMP discrimination and quantification.
+Select **New analysis**. To run the same workflow with your own data, supply the following files and settings.
 
-**Runtime:**
+| GUI field | What to provide |
+| --- | --- |
+| **Spectrum directory** | Matching MGF, MS1 and MS2 files for each run, with the same filename stem. |
+| **Peptide spectrum list** | The spectra selected for analysis, such as `pepSpecFile.txt`. |
+| **FDR-filtered identification results** | The corresponding filtered identification table, such as `filtered_result_mascot.txt`. |
 
-- **Demo Dataset:** ~20 seconds
-- It takes a few minutes to complete the analysis for larger datasets on a typical desktop computer.
+Under **Shared settings**, use the FASTA database, accession rule and modifications from your search. In **Site results**, enter the modifications of interest and their abbreviations.
 
-**Example screenshot:**   
-![GUI Interface](images/PTMdecoder-screenshot.png)
-
-
-## Reuse Parameter File
-
-1. Launch `PTMdecoder.exe` and select the `Single Run Deconvolution` workflow. Enable "MS/MS and Peptidoform Level Analysis" and disable "Site Level Analysis".
-2. Click the ​​"Load parameter from previous task parameter file"​​ button under the ​MS/MS and Peptidoform Level Analysis​ section to browse and load a pre-saved parameter file (.param), which will automatically fill all relevant configurations. (`demo/task.param` in demo dataset)
-3. Check the Results:
-
-   - The results are saved in the `Output Directory` (e.g. "demo/results/" folder).
-   - The expected results are in the `expected_results` folder with the same directory structure for comparison.
----
-
-For more information about PTMdecoder and more test data, please see [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
+See [PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess#output-files) for dataset-specific Mascot and MaxQuant preparation examples. For spectra converted with [pParse](https://pfind.net/software/pParse/index.html), check that each MGF filename matches the dataset name in both identification files.
 
 # Developer Notes
 
