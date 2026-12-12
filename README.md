@@ -11,7 +11,8 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 # Table of Contents
 - [Features](#features)
 - [Installation](#installation)
-- [Getting Started](#getting-started)
+- [Getting started](#getting-started)
+  - [Quick start](#quick-start)
 - [Runnable Mascot Preprocess Example](docs/PREPROCESS_EXAMPLE.md)
 - [Developer Notes](#developer-notes)
 
@@ -41,35 +42,21 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 
 # Getting started
 
-These steps apply to the pre-release Windows GUI with **Load demo** on the toolbar. The bundled histone H4 sample includes the spectra, identification files, protein database and analysis settings.
+The pre-release Windows GUI includes a histone H4 dataset with spectra, database search results and a preconfigured analysis. The example runs MS/MS deconvolution, direct IMP quantification and site-level analysis for one sample.
 
-## Run the demo
+## Quick start
 
 1. Open PTMdecoder and select **Load demo**. The analysis name changes to **Bundled demo**.
-2. Under **Output directory**, select **Choose folder…** and pick an empty folder. Wait for **Inputs checked** under **MS/MS analysis**. Expand **Input details** to see the sample.
-3. Keep **Direct quantification** and **Site × sample matrix** selected. Under **Run and results**, select **Save and run** and save the suggested `Bundled demo.ptmdecoder.json` file. Use **Open analysis** to reopen it later.
+2. Under **Output directory**, select **Choose folder…** and pick an empty folder. Wait for **Inputs checked** under **MS/MS analysis**.
 
-![Bundled demo showing the selected output folder and the three input paths for one sample](images/PTMdecoder-screenshot.png)
+   ![Bundled histone H4 analysis with the output folder and input files for one run](images/PTMdecoder-screenshot.png)
 
-## Inspect the results
+3. Keep the default settings. Under **Run and results**, select **Save and run** and save the suggested `Bundled demo.ptmdecoder.json` file.
+4. When the status reads **Completed**, expand **Reports from this run (4)** and open `merged_site_matrix_result.txt` under `Site`.
 
-When the status reads **Completed**, expand **Reports from this run (4)**. Open `Site/merged_site_matrix_result.txt` as a tab-delimited table. The demo produces 13 data rows and one sample column beside `Site_ID`. For example, the row ending in `13; K_ac` gives the abundance of peptidoforms carrying acetylated lysine at position 13 of histone H4.
+The matrix contains 13 data rows and one sample column beside `Site_ID`. The row ending in `13; K_ac` gives the summed peak area for histone H4 acetylated at Lys13, approximately **207,039,590.42** using FASTA numbering.
 
-Select **Open reports folder** to browse `Results`. The spectrum and peptidoform reports are under `MSMS` and `Peptidoform`. The two matrices under `Site` have the same values in this single-group example.
-
-## Analyze your own data
-
-Select **New analysis**. To run the same workflow with your own data, supply the following files and settings.
-
-| GUI field | What to provide |
-| --- | --- |
-| **Spectrum directory** | Matching MGF, MS1 and MS2 files for each run, with the same filename stem. |
-| **Peptide spectrum list** | The spectra selected for analysis, such as `pepSpecFile.txt`. |
-| **FDR-filtered identification results** | The corresponding filtered identification table, such as `filtered_result_mascot.txt`. |
-
-Under **Shared settings**, use the FASTA database, accession rule and modifications from your search. In **Site results**, enter the modifications of interest and their abbreviations.
-
-See [PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess#output-files) for dataset-specific Mascot and MaxQuant preparation examples. For spectra converted with [pParse](https://pfind.net/software/pParse/index.html), check that each MGF filename matches the dataset name in both identification files.
+For your own data, start with *Choosing your workflow* in the *PTMdecoder GUI User Guide*. See [PTMdecoder_Preprocess](https://github.com/YanFuGroup/PTMdecoder_Preprocess#output-files) for Mascot and MaxQuant conversion examples.
 
 # Developer Notes
 
