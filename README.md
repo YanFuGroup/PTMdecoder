@@ -18,31 +18,27 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 
 # Features
 
-- **Accurate Discrimination and Quantification of IMPs** - High-confidence discrimination and accurate quantification of co-eluted IMPs​​ in multiplexed mass spectrometry data.
-- **​Comprehensive IMP Enumeration** - Support of any user-specified PTM types under typical CID/HCD fragmentation rules, and automatical generation of ​all IMP candidates​ by enumerating PTM combinations, enabling systematic exploration.
+- **Accurate Discrimination and Quantification of IMPs** - High-confidence discrimination and accurate quantification of co-eluted IMPs in multiplexed mass spectrometry data.
+- **Comprehensive IMP Enumeration** - Support of any user-specified PTM types under typical CID/HCD fragmentation rules, and automatic generation of all IMP candidates by enumerating PTM combinations, enabling systematic exploration.
 - **Library-free Deconvolution** - No requirement of experimental or predicted spectra for individual IMPs, enabling cost-effective and flexible analysis.
 - **Easy to Use** - User-friendly interface, built-in control-experiment comparisons, and visualization of XIC deconvolution results.
 
 # Installation
 
-**Hardware and OS requirements:** A computer with a 64-bit version Windows 10 (and above) is required to run PTMdecoder, and 16GB of RAM or more.
+**System requirements**
 
-**Environment setup:** To use PTMdecoder, the user needs to download and install the **MATLAB Runtime R2022a (9.12)** from [MathWorks website](https://www.mathworks.com/products/compiler/matlab-runtime.html)
+- Windows 10 or later (64-bit)
+- At least 4 GB of RAM
 
-**Installation:** To install the compiled standalone software of PTMdecoder:
+**Install PTMdecoder**
 
-1. Download the installer `PTMdecoder Setup \<version>.exe`
-2. Execute the installer and follow its instructions.
-
-   You may see a Windows Defender Warning, since our installer is not digitally signed.
-   
-   Click on “More Info”, and then “Run anyways”.
-
-   It takes a few seconds to complete the installation on a typical desktop computer.
+1. Download and install **MATLAB Runtime R2022a (9.12)** from [MathWorks](https://www.mathworks.com/products/compiler/matlab-runtime.html). Skip this step if this version is already installed.
+2. Download `PTMdecoder Setup <version>.exe` from [PTMdecoder releases](https://github.com/YanFuGroup/PTMdecoder/releases).
+3. Run the installer and follow the prompts. If Windows displays a security warning, verify that the installer came from the release page before continuing.
 
 # Getting started
 
-The pre-release Windows GUI includes a histone H4 dataset from a single LC-MS/MS run. Several forms of the peptide `GKGGKGLGKGGAKR` carry acetylation at Lys13 (FASTA numbering) but differ at other sites. In this example, you will quantify these peptidoforms and see how their peak areas contribute to the acetylation signal at Lys13.
+The Windows GUI includes a histone H4 dataset from a single LC-MS/MS run. Several forms of the peptide `GKGGKGLGKGGAKR` carry acetylation at Lys13 (FASTA numbering) but differ at other sites. In this example, you will quantify these peptidoforms and see how their peak areas contribute to the acetylation signal at Lys13.
 
 ## Quick start
 
@@ -98,6 +94,8 @@ Select **New analysis**, enter an **Analysis name** and choose a new output dire
 - Under **Site results**, select **Add from shared settings** and retain the modifications you want to report. Assign each an abbreviation and check the site numbering convention.
 
 # Documentation and data preparation
+
+For detailed instructions on configuring and running an analysis, open `PTMdecoder_GUI_User_Guide.pdf` in the PTMdecoder installation folder.
 
 For more information about PTMdecoder and more test data, please see [PTMdecoder website](http://fugroup.amss.ac.cn/software/PTMdecoder/PTMdecoder.html).
 
