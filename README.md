@@ -32,9 +32,9 @@ Free for academic uses. Licensed under BSD-3-Clause-Clear license.
 
 **Install PTMdecoder**
 
-1. Download and install **MATLAB Runtime R2022a (9.12)** from [MathWorks](https://www.mathworks.com/products/compiler/matlab-runtime.html). Skip this step if this version is already installed.
-2. Download `PTMdecoder Setup <version>.exe` from [PTMdecoder releases](https://github.com/YanFuGroup/PTMdecoder/releases).
-3. Run the installer and follow the prompts. If Windows displays a security warning, verify that the installer came from the release page before continuing.
+1. Download **MATLAB Runtime R2022a (9.12)** for 64-bit Windows from [MathWorks](https://www.mathworks.com/products/compiler/matlab-runtime.html). Extract the archive and run `setup.exe`. Skip this step if this version is already installed. A full MATLAB installation is not required.
+2. Download the Windows installer (`.exe`) under **Assets** from [PTMdecoder releases](https://github.com/YanFuGroup/PTMdecoder/releases).
+3. Run the installer and follow the prompts.
 
 # Getting started
 
